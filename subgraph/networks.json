@@ -1,0 +1,12 @@
+{
+  "sepolia": {
+    "WETHVault": {
+      "address": "0x5A3d1215F6993534E58b4B669a11804e2CDea94F",
+      "startBlock": 10785520
+    },
+    "USDCVault": {
+      "address": "0x8D29A34E52b5f5aB15eca24326F698b088F8Ea72",
+      "startBlock": 10785520
+    }
+  }
+}

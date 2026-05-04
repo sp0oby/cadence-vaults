@@ -1,0 +1,77 @@
+type Vault @entity {
+  id: Bytes!
+  asset: Bytes!
+  totalDeposited: BigInt!
+  totalWithdrawn: BigInt!
+  totalHarvested: BigInt!
+  totalFeesPaid: BigInt!
+  depositCount: BigInt!
+  withdrawCount: BigInt!
+  harvestCount: BigInt!
+  deposits: [Deposit!]! @derivedFrom(field: "vault")
+  withdraws: [Withdraw!]! @derivedFrom(field: "vault")
+  harvests: [Harvest!]! @derivedFrom(field: "vault")
+  dayData: [VaultDayData!]! @derivedFrom(field: "vault")
+}
+
+type Deposit @entity(immutable: true) {
+  id: Bytes!
+  vault: Vault!
+  sender: Bytes!
+  owner: Bytes!
+  assets: BigInt!
+  shares: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type Withdraw @entity(immutable: true) {
+  id: Bytes!
+  vault: Vault!
+  sender: Bytes!
+  receiver: Bytes!
+  owner: Bytes!
+  assets: BigInt!
+  shares: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type Harvest @entity(immutable: true) {
+  id: Bytes!
+  vault: Vault!
+  grossYield: BigInt!
+  fee: BigInt!
+  netYield: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type UserVaultBalance @entity {
+  "user-vault compound key"
+  id: Bytes!
+  user: Bytes!
+  vault: Vault!
+  shares: BigInt!
+  totalDeposited: BigInt!
+  totalWithdrawn: BigInt!
+  depositCount: BigInt!
+  withdrawCount: BigInt!
+  lastActivity: BigInt!
+}
+
+type VaultDayData @entity {
+  "vault-dayId compound key"
+  id: Bytes!
+  vault: Vault!
+  date: Int!
+  dailyDeposited: BigInt!
+  dailyWithdrawn: BigInt!
+  dailyHarvested: BigInt!
+  depositCount: BigInt!
+  withdrawCount: BigInt!
+  harvestCount: BigInt!
+}

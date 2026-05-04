@@ -1,0 +1,21 @@
+# Compiler files
+cache/
+out/
+
+# Ignores development broadcast logs
+broadcast/
+
+# Environment
+.env
+.env.local
+*.key
+
+# Docs
+docs/
+
+# Coverage
+lcov.info
+coverage/
+
+# OS
+.DS_Store

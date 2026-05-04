@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+frontend/.next/
+subgraph/build/
+subgraph/generated/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+
+# Environment files (contain private keys / API keys)
+.env
+contracts/.env
+frontend/.env
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
